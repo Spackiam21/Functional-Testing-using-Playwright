@@ -1,0 +1,31 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('http://localhost:35040/');
+  await page.getByRole('textbox', { name: 'Username:' }).click();
+  await page.getByRole('textbox', { name: 'Username:' }).fill('schavan');
+  await page.getByRole('textbox', { name: 'Password:' }).click();
+  await page.getByRole('textbox', { name: 'Password:' }).fill('Sid@7045');
+  await page.getByRole('button', { name: 'Log In3' }).click();
+  await page.getByRole('link', { name: 'Services' }).click();
+  await page.getByText('LOTO (Lockout/Tagout').click();
+  await page.getByRole('link', { name: 'Edit' }).first().click();
+  await page.getByRole('textbox', { name: 'Name' }).click();
+  await page.getByRole('textbox', { name: 'Name' }).fill('LOTO');
+  await page.getByRole('textbox', { name: 'Description' }).click();
+  await page.getByRole('textbox', { name: 'Description' }).press('ControlOrMeta+a');
+  await page.getByRole('textbox', { name: 'Description' }).fill('Test');
+  await page.locator('#ServiceAreaId').selectOption('2');
+  await page.getByRole('checkbox', { name: 'Active' }).uncheck();
+  await page.getByRole('checkbox', { name: 'Active' }).check();
+  await page.getByRole('button', { name: 'Cancel3' }).click();
+  await page.getByRole('link', { name: 'Add +' }).click();
+  await page.getByRole('textbox', { name: 'Name' }).click();
+  await page.getByRole('textbox', { name: 'Name' }).fill('Loto');
+  await page.getByRole('textbox', { name: 'Description' }).click();
+  await page.getByRole('textbox', { name: 'Description' }).fill('Test');
+  await page.locator('#ServiceAreaId').selectOption('2');
+  await page.getByText('Active').click();
+  await page.getByRole('checkbox', { name: 'Active' }).uncheck();
+  await page.getByRole('button', { name: 'Cancel3' }).click();
+});

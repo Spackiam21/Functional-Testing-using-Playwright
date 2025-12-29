@@ -1,0 +1,72 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('http://localhost:35040/');
+  await page.getByRole('textbox', { name: 'Username:' }).click();
+  await page.getByRole('textbox', { name: 'Username:' }).fill('schavan');
+  await page.getByRole('textbox', { name: 'Password:' }).click({
+    modifiers: ['Shift']
+  });
+  await page.getByRole('textbox', { name: 'Password:' }).click();
+  await page.getByRole('textbox', { name: 'Password:' }).fill('Sid@7045');
+  await page.getByRole('button', { name: 'Log In3' }).click();
+  await page.getByRole('link', { name: 'Survey Designs' }).click();
+  await page.getByRole('link', { name: 'Rule Surveys' }).click();
+  await page.getByRole('link', { name: 'Edit' }).click();
+  await page.getByRole('link', { name: 'Basic Info' }).click();
+  await page.getByRole('link', { name: 'Client Types' }).click();
+  await page.getByRole('img', { name: 'Insert Row Below - Click' }).click();
+  await page.locator('[id="RrRec.ClientTypeDefinitions-1.Name"]').click();
+  await page.locator('[id="RrRec.ClientTypeDefinitions-1.Name"]').fill('Schools');
+  page.once('dialog', dialog => {
+    console.log(`Dialog message: ${dialog.message()}`);
+    dialog.dismiss().catch(() => {});
+  });
+  await page.locator('[id="RrRec.ClientTypeDefinitions-1:DeletePath"]').click();
+  await page.getByRole('link', { name: 'Severity Table' }).click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').fill('2');
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').dblclick();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').fill('0');
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').dblclick();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').fill('1');
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').dblclick();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').fill('2');
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.AValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.BValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.BValue"]').fill('100');
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.BValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.BValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.BValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.BValue"]').dblclick();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.BValue"]').fill('98');
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-0.BValue"]').click();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-1.CValue"]').dblclick();
+  await page.locator('[id="RrRec.SeverityTableDefinition.Lines-1.CValue"]').fill('4002');
+  await page.getByRole('link', { name: 'Room Types' }).click();
+  await page.locator('[id="RrRec.RoomTypeDefinitions-0.AllClientsFlag"]').check();
+  await page.locator('[id="RrRec.RoomTypeDefinitions-0.AllClientsFlag"]').uncheck();
+  await page.locator('[id="RrRec.RoomTypeDefinitions-0.ClientTypes-0"]').getByRole('img', { name: 'Insert Row Below - Click' }).click();
+  page.once('dialog', dialog => {
+    console.log(`Dialog message: ${dialog.message()}`);
+    dialog.dismiss().catch(() => {});
+  });
+  await page.locator('[id="RrRec.RoomTypeDefinitions-0.ClientTypes-1"]').getByRole('img', { name: 'Delete Row' }).click();
+  await page.getByRole('link', { name: 'Categories' }).click();
+  await page.locator('[id="RrRec.CategoryDefinitions-0.CategoryName"]').click();
+  await page.locator('[id="RrRec.CategoryDefinitions-0.CategoryName"]').fill('');
+  await page.locator('[id="RrRec.CategoryDefinitions-0.CategoryName"]').click();
+  await page.locator('[id="RrRec.CategoryDefinitions-0.CategoryName"]').fill('APPLIANCES');
+  await page.getByRole('link', { name: 'Rules' }).click();
+  await page.getByRole('checkbox').first().check();
+  await page.getByRole('checkbox').first().uncheck();
+  await page.locator('[id="RrRec.RuleDefinitions-2.Category"]').selectOption('41160316-d2c6-4e7b-8916-318c05e568b3');
+  await page.locator('[id="RrRec.RuleDefinitions-1.RoomTypes-2.Id"]').selectOption('50e6d6dc-f992-40c7-a76b-e4ba1a48a43e');
+  await page.locator('[id="RrRec.RuleDefinitions-107.AllRoomTypesFlag"]').uncheck();
+  await page.getByRole('button', { name: 'Cancel3' }).click();
+});
